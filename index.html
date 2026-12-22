@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102d55">
+<title>SAGARMATHA AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#172b4d}
+header{background:#102d55;color:white;padding:17px;display:flex;align-items:center;gap:12px}
+.logo{font-size:27px}
+header h2{margin:0;font-size:19px}
+header small{color:#c9d9ee}
+main{max-width:760px;margin:auto;padding:20px 15px}
+.hero{text-align:center;padding:35px 10px 22px}
+.hero .mountain{font-size:55px}
+.hero h1{color:#173f78;margin:10px 0}
+.hero p{color:#64748b}
+select{padding:10px;border:1px solid #d5deea;border-radius:10px;background:white}
+.chat{min-height:260px;background:white;border:1px solid #e1e7f0;border-radius:17px;padding:15px;margin-top:18px}
+.welcome{text-align:center;color:#64748b;padding:35px 5px}
+.message{padding:12px 15px;border-radius:14px;margin:10px 0;max-width:85%;line-height:1.5;overflow-wrap:anywhere}
+.user{background:#e5efff;margin-left:auto}
+.assistant{background:#f0f3f8;margin-right:auto}
+form{display:flex;gap:8px;margin-top:14px;background:white;padding:9px;border:1px solid #dce3ed;border-radius:15px}
+input{min-width:0;flex:1;border:0;outline:0;font-size:15px;padding:9px}
+button{border:0;background:#1856a0;color:white;border-radius:11px;padding:12px 17px;font-size:15px;cursor:pointer}
+footer{text-align:center;color:#8793a5;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🏔️</div>
+<div>
+<h2>SAGARMATHA AI</h2>
+<small>Your AI Companion from Nepal 🇳🇵</small>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="mountain">🇳🇵</div>
+<h1>नमस्ते! Namaste!</h1>
+<p>Your world of intelligent possibilities.</p>
+<select id="language" aria-label="Choose language">
+<option value="English">English</option>
+<option value="Hindi">हिंदी</option>
+<option value="Nepali">नेपाली</option>
+</select>
+</section>
+<section class="chat" id="chat">
+<div class="welcome" id="welcome">
+<h3>✨ How can I help you today?</h3>
+<p>Ask anything. Explore everything.</p>
+</div>
+</section>
+<form id="form">
+<input id="question" placeholder="Ask SAGARMATHA AI..." required>
+<button type="submit">➤</button>
+</form>
+<footer>© 2026 SAGARMATHA AI · Made with ❤️</footer>
+</main>
+<script>
+const form=document.getElementById('form');
+const input=document.getElementById('question');
+const chat=document.getElementById('chat');
+form.addEventListener('submit',function(e){
+e.preventDefault();
+const value=input.value.trim();
+if(!value)return;
+document.getElementById('welcome')?.remove();
+const msg=document.createElement('div');
+msg.className='message user';
+msg.textContent=value;
+chat.appendChild(msg);
+const reply=document.createElement('div');
+reply.className='message assistant';
+reply.textContent='Thank you! SAGARMATHA AI is being set up. Real AI connection is coming soon.';
+chat.appendChild(reply);
+input.value='';
+});
+</script>
+</body>
+</html>
